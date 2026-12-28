@@ -139,9 +139,9 @@ if excel_file:
 
     # --- 3. GỬI THỬ & GỬI HÀNG LOẠT ---
     st.subheader("5. Kiểm tra và Gửi")
-    test_col1, test_col2 = st.columns([2, 1])
+    test_col1, test_col2 = st.columns([2, 1], vertical_alignment="bottom")
     test_email = test_col1.text_input("Email nhận thư thử nghiệm (lấy mẫu từ khách hàng đầu tiên)")
-    btn_test = test_col2.button("Gửi thử 1 email", disabled=(len(ready_df) == 0))
+    btn_test = test_col2.button("Gửi thử 1 email", disabled=(len(ready_df) == 0), width="stretch")
 
     if btn_test:
         if not (smtp_host and sender_email and sender_pass and test_email):
